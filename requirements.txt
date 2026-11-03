@@ -1,0 +1,19 @@
+# PPT 计时器 · 依赖说明
+#
+# ⚠️ 在 UOS Desktop 20（aarch64 / glibc 2.28）上**用系统包，不要用 pip 装 Qt**：
+#
+#     sudo apt install python3-pyqt5 python3-xlib
+#
+#   为什么不用 pip：
+#     · PySide6（Qt6）的 aarch64 轮子最低要求 manylinux_2_31（glibc >= 2.31），
+#       本机 glibc 是 2.28，pip 装上也无法运行；
+#     · PyQt5 的 pip 轮子同理存在兼容风险，而系统源里的版本与 DDE 桌面配套，最稳。
+#
+#   可选（缺了不影响启动，只是没有好处/略有差别）：
+#     python3-pyqt5.qtmultimedia   提示音走 Qt 音频；不装则自动回退用系统 aplay
+#
+#   本程序为 **PyQt5 / PySide6 双兼容**（见 ppt_timer/qt_compat.py）：
+#   系统里哪个能 import 就用哪个，都装也行（优先 PySide6，本机实际走 PyQt5）。
+#
+# 本文件本身是给阅读用的说明；`pip install -r requirements.txt` 不会装任何东西，
+# 这是刻意的 —— 避免在新系统上 pip 装出跑不起来的 Qt 轮子。

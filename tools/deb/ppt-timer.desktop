@@ -1,0 +1,13 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=PPT 计时器
+Name[zh_CN]=PPT 计时器
+Comment=悬浮倒计时（WPS 全屏自动计时）
+Comment[zh_CN]=悬浮倒计时（WPS 全屏自动计时）
+Exec=ppt-timer
+Icon=ppt-timer
+Terminal=false
+Categories=Office;Utility;
+StartupNotify=false
+Keywords=倒计时;计时器;PPT;演讲;timer;

@@ -1,0 +1,10 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: PPT 计时器
+Source: 本项目源码（随包提供，见 /opt/ppt-timer）
+
+Files: *
+Copyright: PPT 计时器（作者保留所有权利）
+Comment: 本软件为课堂/会议放映计时用的工具，源码随包提供（/opt/ppt-timer）。
+ 包内不含任何第三方素材：所有提示音都由 tools/make_sounds.py 用标准库合成，
+ 图标由 tools/make_appimage.py 用标准库绘制，均由本程序自行生成。
+ 打赏页的收款码素材由使用方自行提供（不需要可直接删掉 ppt_timer/assets/ 下的两个 PNG）。

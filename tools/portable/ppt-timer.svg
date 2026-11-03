@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- PPT 计时器图标：蓝色圆角底 + 白色时钟（与托盘图标同一套视觉） -->
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <rect x="4" y="4" width="56" height="56" rx="14" fill="#2D7FF9"/>
+  <circle cx="32" cy="33" r="17" fill="none" stroke="#FFFFFF" stroke-width="4"/>
+  <path d="M32 22 L32 34 L41 39" fill="none" stroke="#FFFFFF" stroke-width="4"
+        stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="26" y="12" width="12" height="4" rx="2" fill="#FFFFFF"/>
+</svg>

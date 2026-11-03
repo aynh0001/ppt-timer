@@ -1,0 +1,25 @@
+# Python
+__pycache__/
+*.py[cod]
+*.pyc
+*.egg-info/
+
+# 构建产物与一次性素材准备脚本（README：build/prep 不进发布包）
+build/cache/
+build/prep/
+
+# 开发记忆（私有，不对外）
+.workbuddy/
+
+# 收款海报原图（涉及个人信息，不打进任何发布包）
+png/
+
+# dist 里解压后展开的完整目录（与 tar.gz/zip 冗余，只留压缩包/AppImage/deb/说明）
+dist/PPT计时器-*/
+
+# 临时文件
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store

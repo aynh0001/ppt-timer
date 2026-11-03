@@ -1,0 +1,49 @@
+#!/bin/sh
+# postinst：安装完成后只做两件事，绝不碰用户的任何数据。
+#   ① 刷新桌面数据库/图标缓存（有的桌面环境不刷新就看不到开始菜单项）；
+#   ② 打印一段"怎么用"的提示（apt/dpkg 装完能直接在终端看到）。
+#
+# 遵守 deb 维护脚本的约定：$1 = configure / abort-upgrade / abort-remove …
+# 只有 configure 时才做上面的事情。
+set -e
+
+case "$1" in
+    configure)
+        # 刷新开始菜单项与图标缓存（命令不存在就跳过，不算失败）
+        if command -v update-desktop-database >/dev/null 2>&1; then
+            update-desktop-database -q /usr/share/applications >/dev/null 2>&1 || true
+        fi
+        if command -v gtk-update-icon-cache >/dev/null 2>&1; then
+            gtk-update-icon-cache -q -t -f /usr/share/icons/hicolor >/dev/null 2>&1 || true
+        fi
+        if command -v xdg-icon-resource >/dev/null 2>&1; then
+            xdg-icon-resource forceupdate --theme hicolor >/dev/null 2>&1 || true
+        fi
+
+        cat <<'EOF'
+
+=============================================================
+ PPT 计时器 安装完成（__VERSION__）
+=============================================================
+ 怎么打开：
+   · 开始菜单里找「PPT 计时器」（办公 / 实用工具分类）
+   · 或在终端执行：  ppt-timer
+   · 自检（几秒钟，确认环境没问题）：  ppt-timer --smoke
+     看到 "SMOKE OK" 就说明可以用了。
+
+ 第一次用建议：
+   1) 在悬浮窗上右键 →「设置…」，把「目标时长（默认）」改成你常用的分钟数；
+   2) 同一份 PPT 想用别的时长，到设置里的「按 PPT 配时长」页按文件名配；
+   3) 保持「WPS 全屏自动计时」打开：进全屏放映就自动开始计时，退出就复位。
+
+ 配置存在：~/.config/ppt_timer/config.json（可以手动编辑，写错也不会启动失败）
+ 卸载：   sudo apt remove ppt-timer   （或 sudo dpkg -r ppt-timer）
+
+ 提示：如果开始菜单里暂时看不到图标，注销后重新登录一次即可。
+=============================================================
+
+EOF
+        ;;
+esac
+
+exit 0

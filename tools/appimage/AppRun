@@ -1,0 +1,50 @@
+#!/bin/bash
+# PPT 计时器 · AppImage 入口（appimagetool 会把这个文件当 AppRun 执行）
+#
+# 这里把"程序自己带的 Python 和 Qt"接上：只要设好 PYTHONHOME / PYTHONPATH /
+# LD_LIBRARY_PATH / QT_PLUGIN_PATH，系统里一个依赖都不用装。
+set -u
+
+# AppImage 运行时会设 APPDIR 指向挂载点；手动解包运行时兜底用脚本自身位置
+APPDIR="${APPDIR:-$(dirname "$(readlink -f "$0")")}"
+
+export PYTHONHOME="$APPDIR/usr"
+# 自带的第三方库（PyQt5 / Xlib / six…）：Debian/UOS 的 python 只认 dist-packages，
+# 这里把几种可能的位置都接上（不存在的目录会被跳过，通配符不匹配时保持原样也无害）
+PYTHONPATH="$APPDIR/usr/share/ppt-timer"
+for d in "$APPDIR"/usr/lib/python3/dist-packages \
+         "$APPDIR"/usr/lib/python3*/dist-packages \
+         "$APPDIR"/usr/lib/python3*/site-packages; do
+    [ -d "$d" ] && PYTHONPATH="$PYTHONPATH:$d"
+done
+export PYTHONPATH
+export LD_LIBRARY_PATH="$APPDIR/usr/lib${LD_LIBRARY_PATH:+:$LD_LIBRARY_PATH}"
+export QT_PLUGIN_PATH="$APPDIR/usr/lib/qt5/plugins"
+export QT_QPA_PLATFORM_PLUGIN_PATH="$APPDIR/usr/lib/qt5/plugins/platforms"
+# 挂载点是只读的，写不了 .pyc；直接关掉，省得每次启动都白试一遍
+export PYTHONDONTWRITEBYTECODE=1
+# Qt 要一个 0700 的运行时目录，缺失时会刷一屏警告（无桌面会话时用得上）
+if [ -z "${XDG_RUNTIME_DIR:-}" ] || [ ! -d "${XDG_RUNTIME_DIR:-/nonexistent}" ]; then
+    export XDG_RUNTIME_DIR="/tmp/ppt-timer-$(id -u)"
+    mkdir -p "$XDG_RUNTIME_DIR" 2>/dev/null || true
+    chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null || true
+fi
+
+if [ ! -x "$APPDIR/usr/bin/python__PYVER__" ]; then
+    echo "AppImage 内容不完整：找不到 $APPDIR/usr/bin/python__PYVER__" >&2
+    exit 1
+fi
+
+# 没有图形会话时给一句人话提示（否则 Qt 只会甩一行 could not connect to display）
+# --smoke 走 offscreen 平台，不需要显示，所以放过。
+case " $* " in
+    *" --smoke "*) ;;
+    *)
+        if [ -z "${DISPLAY:-}" ] && [ -z "${WAYLAND_DISPLAY:-}" ]; then
+            echo "没有检测到图形显示（DISPLAY/WAYLAND_DISPLAY 都是空的）。" >&2
+            echo "请在桌面里双击运行，或先确认自己在图形会话中。" >&2
+        fi
+        ;;
+esac
+
+exec "$APPDIR/usr/bin/python__PYVER__" -m ppt_timer "$@"
